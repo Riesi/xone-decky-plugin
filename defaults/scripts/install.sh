@@ -297,7 +297,7 @@ install_xone() {
     
     # Run the install script and capture output to check for errors
     local install_output install_exit_code=0
-    install_output=$(./install.sh --release 2>&1) || install_exit_code=$?
+    install_output=$(./install.sh 2>&1) || install_exit_code=$?
 
     # Check for kernel header mismatch error
     if echo "$install_output" | grep -q "Your kernel headers for kernel .* cannot be found"; then
@@ -462,16 +462,16 @@ main() {
     setup_xpadneo_repo
     
     # Install drivers
-    # install_xone
-    # local xone_result=$?
-    # if [ $xone_result -eq 100 ]; then
-    #     log_info "Kernel upgraded, reboot required"
-    #     echo "REBOOT_REQUIRED"
-    #     exit 100
-    # elif [ $xone_result -ne 0 ]; then
-    #     log_error "xone installation failed"
-    #     exit 1
-    # fi
+    install_xone
+    local xone_result=$?
+    if [ $xone_result -eq 100 ]; then
+        log_info "Kernel upgraded, reboot required"
+        echo "REBOOT_REQUIRED"
+        exit 100
+    elif [ $xone_result -ne 0 ]; then
+        log_error "xone installation failed"
+        exit 1
+    fi
     
     install_xpad_noone
     local xpad_result=$?

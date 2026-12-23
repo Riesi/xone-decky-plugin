@@ -5,7 +5,7 @@
         "root"
     ],
     "api_version": 1,
-    "version": "0.4.7",
+    "version": "0.4.8",
     "publish": {
         "tags": [
             "controller",
