@@ -462,16 +462,16 @@ main() {
     setup_xpadneo_repo
     
     # Install drivers
-    install_xone
-    local xone_result=$?
-    if [ $xone_result -eq 100 ]; then
-        log_info "Kernel upgraded, reboot required"
-        echo "REBOOT_REQUIRED"
-        exit 100
-    elif [ $xone_result -ne 0 ]; then
-        log_error "xone installation failed"
-        exit 1
-    fi
+    # install_xone
+    # local xone_result=$?
+    # if [ $xone_result -eq 100 ]; then
+    #     log_info "Kernel upgraded, reboot required"
+    #     echo "REBOOT_REQUIRED"
+    #     exit 100
+    # elif [ $xone_result -ne 0 ]; then
+    #     log_error "xone installation failed"
+    #     exit 1
+    # fi
     
     install_xpad_noone
     local xpad_result=$?
